@@ -40,6 +40,8 @@ flowchart LR
 - **The evaluation** reweights people by their chance of treatment to estimate what a policy would have achieved: [`uplift/evaluate.py`](uplift/evaluate.py). Every estimate is an average of one value per person, so its interval is a standard error.
 - **The one rule:** the comparison is always with treating the *same number* at random, never with treating nobody. Otherwise any treatment that works makes any ranking look good.
 
+![The first step: the budget slider, the verdict, both curves with their intervals, and the share of each customer group treated](docs/media/lab.png)
+
 ## Results
 
 **Synthetic data, where the truth is known.** Extra orders per 1,000 customers at a 30% budget, compared with random. 100 fresh samples of 8,000 per scenario; ± is a 95% interval over samples.
