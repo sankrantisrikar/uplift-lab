@@ -160,6 +160,7 @@ footer { color: var(--soft); font-size: .875rem; }
   #controls label { flex: 1 1 40%; } #controls select { width: 100%; }
   .segment { grid-template-columns: 7.5rem minmax(0, 1fr) 2.8rem; }
   .swipe { display: block; }
+  table { font-size: .82rem; } th, td { padding: .45rem .3rem; }
   #guide { grid-template-columns: minmax(0, 1fr); padding: var(--s2) var(--s3) var(--s3); gap: var(--s1); font-size: .925rem; }
   #guide .buttons { grid-column: 1; grid-row: auto; }
   th:first-child, td:first-child { position: sticky; left: 0; background: var(--sheet); }

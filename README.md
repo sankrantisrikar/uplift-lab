@@ -6,7 +6,7 @@ When you can treat only some customers, this shows whether picking them by estim
 
 ![The guided demo: a 30% budget beats random, a response model does worse than random, one dataset is refused, a hidden confounder fools the lab, and a real e-mail test](docs/media/demo.gif)
 
-This is a real recording of the app running locally ([video](docs/media/demo.mp4)). You can also [click through a recorded run](https://sankrantisrikar.github.io/uplift-lab/demo/). That page replays saved results; nothing is computed behind it, but the budget slider works.
+This is a real recording of the app running locally, with the experiments computed just before it ([video](docs/media/demo.mp4)). You can also [click through a recorded run](https://sankrantisrikar.github.io/uplift-lab/demo/). That page replays saved results; nothing is computed behind it, but the budget slider works.
 
 ```bash
 git clone https://github.com/sankrantisrikar/uplift-lab.git

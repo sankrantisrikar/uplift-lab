@@ -136,7 +136,7 @@ function renderSegments() {
 function renderModels() {
   const i = state.budget, budget = percent(result.budgets[i]);
   const runs = result.synthetic && benchmark.scenarios[result.id].models, last = result.budgets.length - 1;
-  const heads = ["Ranking", `Policy value (${unit()} per 1,000)`, "Gain over random", "95% band", "Verdict", "Gain over response model (95% interval)"];
+  const heads = ["Ranking", "Gain over random (95% band)", "Gain over response model (95% interval)", "Verdict", `Policy value (${unit()} per 1,000)`];
   if (result.synthetic) heads.push("True gain", "Called better in 100 runs");
   const row = (cells, current) => {
     const line = element("tr");
@@ -147,14 +147,14 @@ function renderModels() {
   const head = element("tr"), any = result.models.DR, none = result.synthetic ? ["", ""] : [];
   head.append(...heads.map((text) => element("th", text)));
   const rows = [
-    row(["Treat nobody", per1000(any.value[0]), "", "", "", "", ...none]),
-    row(["Treat everyone", per1000(any.value[last]), "", "", "", "", ...none]),
-    row([`Random ${budget}`, per1000(any.value[i] - any.gain[i]), "0", "", "", "", ...none]),
+    row(["Treat nobody", "", "", "", per1000(any.value[0]), ...none]),
+    row(["Treat everyone", "", "", "", per1000(any.value[last]), ...none]),
+    row([`Random ${budget}`, "0", "", "", per1000(any.value[i] - any.gain[i]), ...none]),
   ];
   for (const name of Object.keys(NAMES)) {
     const model = result.models[name], [difference, half] = [model.versus_response[0][i], model.versus_response[1][i]];
-    const cells = [NAMES[name], per1000(model.value[i]), signed(model.gain[i]), between(model.gain[i], model.band[i]),
-      VERDICTS[model.verdict[i]], name === "response" ? "" : `${signed(difference)} (${between(difference, half)})`];
+    const cells = [NAMES[name], `${signed(model.gain[i])} (${between(model.gain[i], model.band[i])})`,
+      name === "response" ? "" : `${signed(difference)} (${between(difference, half)})`, VERDICTS[model.verdict[i]], per1000(model.value[i])];
     if (runs) cells.push(signed(model.true_gain[i]), percent(runs[name].verdicts.better));
     rows.push(row(cells, name === state.model));
   }
