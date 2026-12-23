@@ -1,0 +1,18 @@
+{
+ "clean_copy_passes": true,
+ "caught": {
+  "cross-fitting trains on the rows it predicts": true,
+  "X-learner weights swapped": true,
+  "R-learner without its weights": true,
+  "treated and untreated weights swapped": true,
+  "propensity fixed at one half when unknown": true,
+  "treats the lowest scores": true,
+  "ties broken by row order": true,
+  "compared with treating nobody, not random": true,
+  "band no wider than one interval": true,
+  "interval too narrow": true,
+  "poor overlap ignored": true,
+  "responder rule ignored": true,
+  "models see the evaluation half": true
+ }
+}

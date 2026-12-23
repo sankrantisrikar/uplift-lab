@@ -109,6 +109,18 @@ def test_learner_nuisance_models_never_see_the_row_they_predict(monkeypatch, nam
     assert not any(seen)
 
 
+def test_r_learner_weights_cut_the_noise_when_few_are_treated(monkeypatch):
+    """Without the weights the R-learner is still right on average, so test its precision."""
+    import uplift.learners as module
+
+    data = generate("imbalanced", 8000, 0)
+    weighted = pehe(module.r_learner(data, 0)(data.X), data.effect)
+    real = module.regress
+    monkeypatch.setattr(module, "regress", lambda X, y, seed, weight=None: real(X, y, seed))
+    unweighted = pehe(module.r_learner(data, 0)(data.X), data.effect)
+    assert weighted < 0.9 * unweighted
+
+
 def test_folds_spread_a_rare_treatment_evenly():
     treated = np.zeros(1000, int)
     treated[:23] = 1
