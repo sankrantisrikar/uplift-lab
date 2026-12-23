@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="lab-mode" content="live">
+<title>Uplift Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="loading">
+<div class="replay-notice" id="replay-notice" hidden></div>
+<header>
+  <div>
+    <h1>Uplift Lab</h1>
+    <p>You can treat only some customers. Does picking them by estimated effect beat picking at random?</p>
+  </div>
+  <button id="guide-start" class="primary" type="button">Guided demo</button>
+</header>
+
+<main>
+  <form id="controls" aria-label="Experiment">
+    <label>Data <select id="scenario"></select></label>
+    <label>Customers <select id="size"></select></label>
+    <label>Ranked by <select id="model"></select></label>
+    <button id="redraw" type="button">Draw new customers</button>
+  </form>
+  <p id="lesson"></p>
+  <p id="problem" role="alert" hidden></p>
+
+  <div id="results">
+    <section id="answer" aria-label="Result at this budget">
+      <div class="budget">
+        <label for="budget">Budget: treat <output id="budget-text" for="budget"></output> of customers</label>
+        <input id="budget" type="range" min="0" max="50" value="15">
+      </div>
+      <div class="headline" aria-live="polite">
+        <p id="verdict"></p>
+        <p id="gain"></p>
+        <p id="range"></p>
+      </div>
+    </section>
+
+    <section id="curves" class="panel">
+      <h2 id="value-title"></h2>
+      <div class="legend" id="legend"></div>
+      <div class="plot" id="value-plot"></div>
+      <h2>Gain over treating the same number at random</h2>
+      <p class="note">Dark area: 95% interval if you fixed this budget in advance. Light area: 95% band for the whole curve. The verdict uses the light one, because a slider lets you search for a good-looking budget.</p>
+      <div class="plot" id="gain-plot"></div>
+    </section>
+
+    <section id="who" class="panel">
+      <h2>Who gets treated</h2>
+      <p class="note">Share of each group treated at this budget. The line marks what random picking would give every group.</p>
+      <div id="segments"></div>
+    </section>
+
+    <section id="compare" class="panel">
+      <h2>Every ranking at this budget</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways"><table id="models"></table></div>
+      <p class="note swipe">Swipe the table sideways for more columns.</p>
+      <p class="note" id="repeat-note"></p>
+    </section>
+  </div>
+</main>
+
+<aside id="guide" aria-label="Guided demo" hidden>
+  <p id="guide-count"></p>
+  <h2 id="guide-title" tabindex="-1"></h2>
+  <p id="guide-text"></p>
+  <div class="buttons">
+    <button id="guide-next" class="primary" type="button"></button>
+    <button id="guide-close" type="button">Close</button>
+  </div>
+</aside>
+<footer id="footer"></footer>
+<script src="app.js"></script>
+</body>
+</html>
