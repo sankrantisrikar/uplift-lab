@@ -14,7 +14,7 @@ cd uplift-lab
 make demo
 ```
 
-Needs Python 3.13 (tested with 3.13.5 on macOS). No API key and no account. The customers are synthetic.
+Needs Python 3.13 (tested on macOS and in a 2-core Linux container). No API key and no account. The customers are synthetic.
 
 ## The problem
 
@@ -122,7 +122,7 @@ Methods, all tables and raw files: [docs/benchmarks.md](docs/benchmarks.md).
 | Command | What it runs |
 |---|---|
 | `make demo` | The app, on a free local port |
-| `make test` | All tests. Browser tests are skipped if no browser is installed |
+| `make test` | All tests. Browser tests are skipped if no browser is installed, and one test needs `make data` |
 | `make lint` | Style, and that every table matches its result file |
 | `make data` | Downloads the Hillstrom file (4 MB) into `data/`, which Git ignores |
 | `make bench` | Every benchmark, about 25 minutes, then refreshes the tables |
