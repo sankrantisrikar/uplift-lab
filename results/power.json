@@ -1,0 +1,383 @@
+{
+ "about": {
+  "date": "2026-12-23T19:59:04+00:00",
+  "commit": "2fd2284",
+  "machine": "Apple M4, 10 cores, Darwin 27.0.0",
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.10.0",
+  "workers": 3,
+  "seconds": 378,
+  "load_average_before_and_after": [
+   5.3,
+   7.5
+  ]
+ },
+ "settings": {
+  "seeds": 100,
+  "budget": 0.3,
+  "model": "DR-learner"
+ },
+ "scenarios": {
+  "clear": {
+   "points": [
+    {
+     "people": 1000,
+     "evaluated": 500,
+     "better": 0.04,
+     "cannot tell": 0.95,
+     "worse": 0.01,
+     "true_gain": [
+      0.00674,
+      0.00084
+     ],
+     "half_width": 0.03253
+    },
+    {
+     "people": 2000,
+     "evaluated": 1000,
+     "better": 0.17,
+     "cannot tell": 0.8,
+     "worse": 0.03,
+     "true_gain": [
+      0.00735,
+      0.00082
+     ],
+     "half_width": 0.02304
+    },
+    {
+     "people": 4000,
+     "evaluated": 2000,
+     "better": 0.19,
+     "cannot tell": 0.81,
+     "worse": 0.0,
+     "true_gain": [
+      0.01086,
+      0.00078
+     ],
+     "half_width": 0.01641
+    },
+    {
+     "people": 8000,
+     "evaluated": 4000,
+     "better": 0.71,
+     "cannot tell": 0.29,
+     "worse": 0.0,
+     "true_gain": [
+      0.0147,
+      0.00062
+     ],
+     "half_width": 0.01165
+    },
+    {
+     "people": 16000,
+     "evaluated": 8000,
+     "better": 1.0,
+     "cannot tell": 0.0,
+     "worse": 0.0,
+     "true_gain": [
+      0.01951,
+      0.0004
+     ],
+     "half_width": 0.00829
+    },
+    {
+     "people": 32000,
+     "evaluated": 16000,
+     "better": 1.0,
+     "cannot tell": 0.0,
+     "worse": 0.0,
+     "true_gain": [
+      0.02226,
+      0.00023
+     ],
+     "half_width": 0.0059
+    },
+    {
+     "people": 64000,
+     "evaluated": 32000,
+     "better": 1.0,
+     "cannot tell": 0.0,
+     "worse": 0.0,
+     "true_gain": [
+      0.02353,
+      0.00013
+     ],
+     "half_width": 0.00418
+    }
+   ],
+   "best_possible_gain": 0.02517,
+   "evaluated_needed_for_best": 1803
+  },
+  "trap": {
+   "points": [
+    {
+     "people": 1000,
+     "evaluated": 500,
+     "better": 0.05,
+     "cannot tell": 0.94,
+     "worse": 0.01,
+     "true_gain": [
+      0.00215,
+      0.00052
+     ],
+     "half_width": 0.03658
+    },
+    {
+     "people": 2000,
+     "evaluated": 1000,
+     "better": 0.02,
+     "cannot tell": 0.95,
+     "worse": 0.03,
+     "true_gain": [
+      0.00223,
+      0.00048
+     ],
+     "half_width": 0.02573
+    },
+    {
+     "people": 4000,
+     "evaluated": 2000,
+     "better": 0.07,
+     "cannot tell": 0.88,
+     "worse": 0.05,
+     "true_gain": [
+      0.00293,
+      0.00043
+     ],
+     "half_width": 0.01817
+    },
+    {
+     "people": 8000,
+     "evaluated": 4000,
+     "better": 0.09,
+     "cannot tell": 0.9,
+     "worse": 0.01,
+     "true_gain": [
+      0.00418,
+      0.00041
+     ],
+     "half_width": 0.01275
+    },
+    {
+     "people": 16000,
+     "evaluated": 8000,
+     "better": 0.28,
+     "cannot tell": 0.72,
+     "worse": 0.0,
+     "true_gain": [
+      0.00656,
+      0.00031
+     ],
+     "half_width": 0.00891
+    },
+    {
+     "people": 32000,
+     "evaluated": 16000,
+     "better": 0.71,
+     "cannot tell": 0.29,
+     "worse": 0.0,
+     "true_gain": [
+      0.00853,
+      0.00024
+     ],
+     "half_width": 0.00623
+    },
+    {
+     "people": 64000,
+     "evaluated": 32000,
+     "better": 1.0,
+     "cannot tell": 0.0,
+     "worse": 0.0,
+     "true_gain": [
+      0.0101,
+      0.00019
+     ],
+     "half_width": 0.00437
+    }
+   ],
+   "best_possible_gain": 0.0132,
+   "evaluated_needed_for_best": 7171
+  },
+  "weak": {
+   "points": [
+    {
+     "people": 1000,
+     "evaluated": 500,
+     "better": 0.03,
+     "cannot tell": 0.95,
+     "worse": 0.02,
+     "true_gain": [
+      0.00018,
+      9e-05
+     ],
+     "half_width": 0.03161
+    },
+    {
+     "people": 2000,
+     "evaluated": 1000,
+     "better": 0.04,
+     "cannot tell": 0.94,
+     "worse": 0.02,
+     "true_gain": [
+      8e-05,
+      7e-05
+     ],
+     "half_width": 0.02253
+    },
+    {
+     "people": 4000,
+     "evaluated": 2000,
+     "better": 0.03,
+     "cannot tell": 0.95,
+     "worse": 0.02,
+     "true_gain": [
+      7e-05,
+      7e-05
+     ],
+     "half_width": 0.01595
+    },
+    {
+     "people": 8000,
+     "evaluated": 4000,
+     "better": 0.03,
+     "cannot tell": 0.93,
+     "worse": 0.04,
+     "true_gain": [
+      0.00015,
+      7e-05
+     ],
+     "half_width": 0.01124
+    },
+    {
+     "people": 16000,
+     "evaluated": 8000,
+     "better": 0.02,
+     "cannot tell": 0.96,
+     "worse": 0.02,
+     "true_gain": [
+      0.00031,
+      7e-05
+     ],
+     "half_width": 0.00795
+    },
+    {
+     "people": 32000,
+     "evaluated": 16000,
+     "better": 0.05,
+     "cannot tell": 0.94,
+     "worse": 0.01,
+     "true_gain": [
+      0.00044,
+      9e-05
+     ],
+     "half_width": 0.00561
+    },
+    {
+     "people": 64000,
+     "evaluated": 32000,
+     "better": 0.05,
+     "cannot tell": 0.93,
+     "worse": 0.02,
+     "true_gain": [
+      0.0007,
+      0.0001
+     ],
+     "half_width": 0.004
+    }
+   ],
+   "best_possible_gain": 0.00315,
+   "evaluated_needed_for_best": 105428
+  },
+  "flat": {
+   "points": [
+    {
+     "people": 1000,
+     "evaluated": 500,
+     "better": 0.01,
+     "cannot tell": 0.99,
+     "worse": 0.0,
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "half_width": 0.03211
+    },
+    {
+     "people": 2000,
+     "evaluated": 1000,
+     "better": 0.01,
+     "cannot tell": 0.98,
+     "worse": 0.01,
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "half_width": 0.02286
+    },
+    {
+     "people": 4000,
+     "evaluated": 2000,
+     "better": 0.0,
+     "cannot tell": 1.0,
+     "worse": 0.0,
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "half_width": 0.01619
+    },
+    {
+     "people": 8000,
+     "evaluated": 4000,
+     "better": 0.01,
+     "cannot tell": 0.94,
+     "worse": 0.05,
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "half_width": 0.01142
+    },
+    {
+     "people": 16000,
+     "evaluated": 8000,
+     "better": 0.03,
+     "cannot tell": 0.93,
+     "worse": 0.04,
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "half_width": 0.00806
+    },
+    {
+     "people": 32000,
+     "evaluated": 16000,
+     "better": 0.01,
+     "cannot tell": 0.98,
+     "worse": 0.01,
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "half_width": 0.0057
+    },
+    {
+     "people": 64000,
+     "evaluated": 32000,
+     "better": 0.02,
+     "cannot tell": 0.96,
+     "worse": 0.02,
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "half_width": 0.00405
+    }
+   ],
+   "best_possible_gain": 0.0,
+   "evaluated_needed_for_best": null
+  }
+ }
+}
