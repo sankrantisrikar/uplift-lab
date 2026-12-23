@@ -14,7 +14,7 @@ from uplift.data import generate
 from uplift.evaluate import BUDGETS, Z, evaluate, person_values, treat_top
 from uplift.learners import dr_learner
 
-BATCHES = 50  # simulations are grouped so each worker trains the policy once per group
+BATCHES = 50  # simulations are grouped, because starting a job costs more than running one
 POPULATION = 400_000
 CASES = [  # scenario, method, people in the evaluation half, simulations
     ("clear", "ipw_raw", 4000, 2000),
@@ -31,11 +31,15 @@ CASES = [  # scenario, method, people in the evaluation half, simulations
 ]
 
 
-def one_batch(name: str, method: str, n: int, simulations: int, batch: int) -> list[tuple]:
+def judged_policy(name: str) -> tuple:
+    """A DR-learner's ranking, and its true gain at every budget in a large population."""
     score = dr_learner(generate(name, 4000, 123), 0)
     population = generate(name, POPULATION, 987_654)
     chance = treat_top(score(population.X), BUDGETS)
-    truth = ((chance - BUDGETS) * population.effect[:, None]).mean(axis=0)
+    return score, ((chance - BUDGETS) * population.effect[:, None]).mean(axis=0)
+
+
+def one_batch(name: str, method: str, n: int, simulations: int, batch: int, score, truth) -> list[tuple]:
     fixed = int(np.argmin(abs(BUDGETS - 0.3)))
     rows = []
     for i in range(simulations // BATCHES):
@@ -54,7 +58,8 @@ def one_batch(name: str, method: str, n: int, simulations: int, batch: int) -> l
 def main() -> None:
     started, load, cases = time.time(), os.getloadavg(), []
     for name, method, n, simulations in CASES:
-        batches = run_all(one_batch, [(name, method, n, simulations, b) for b in range(BATCHES)])
+        policy = judged_policy(name)
+        batches = run_all(one_batch, [(name, method, n, simulations, b, *policy) for b in range(BATCHES)])
         columns = np.array([row for batch in batches for row in batch], dtype=float)
         mean = columns.mean(axis=0)
         cases.append({
