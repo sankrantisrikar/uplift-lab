@@ -50,16 +50,18 @@ def person_values(data: Dataset, seed: int = 0, method: str | None = None) -> Pe
     return PersonValues(doubly_robust_effect(y, t, e, m0, m1), m0 + (1 - t) * (y - m0) / (1 - e), e, estimated)
 
 
-def treat_top(score: np.ndarray, budget: float) -> np.ndarray:
+def treat_top(score: np.ndarray, budget: float | np.ndarray) -> np.ndarray:
     """Each person's chance of treatment when the top `budget` share is treated.
+
+    Several budgets give one column each.
 
     People tied at the cut-off share the remaining places equally, so a constant
     score is exactly random targeting.
     """
-    places = budget * len(score)
+    places = np.asarray(budget)[..., None] * len(score)
     values, group, size = np.unique(-score, return_inverse=True, return_counts=True)
     taken_before = np.cumsum(size) - size
-    return np.clip((places - taken_before) / size, 0, 1)[group]
+    return np.clip((places - taken_before) / size, 0, 1)[..., group].T
 
 
 @dataclass
@@ -81,7 +83,7 @@ class Curve:
 
 def evaluate(score: np.ndarray, people: PersonValues, budgets=BUDGETS, seed: int = 0) -> Curve:
     n = len(score)
-    chance = np.column_stack([treat_top(score, b) for b in budgets])
+    chance = treat_top(score, budgets)
     gains = (chance - budgets) * people.effect[:, None]
     values = people.untreated[:, None] + chance * people.effect[:, None]
     gain_se = gains.std(axis=0, ddof=1) / np.sqrt(n)
@@ -110,6 +112,12 @@ def verdict(gain: float, half_width: float, share_without_overlap: float = 0.0) 
     if gain - half_width > 0:
         return "better"
     return "worse" if gain + half_width < 0 else "cannot tell"
+
+
+def compare(score: np.ndarray, other: np.ndarray, people: PersonValues, budget: float) -> tuple[float, float]:
+    """Gain of one ranking over another on the same people, and the half-width of its 95% interval."""
+    values = (treat_top(score, budget) - treat_top(other, budget)) * people.effect
+    return float(values.mean()), float(Z * values.std(ddof=1) / np.sqrt(len(values)))
 
 
 def true_gain(score: np.ndarray, effect: np.ndarray, budget: float) -> float:
