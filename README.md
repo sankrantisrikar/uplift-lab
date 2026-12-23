@@ -83,7 +83,7 @@ Methods, all tables and raw files: [docs/benchmarks.md](docs/benchmarks.md).
 
 ## What was tested
 
-TESTCOUNT automated tests, including these attempts to break it:
+88 automated tests, including these attempts to break it:
 
 | Attempt | Result |
 |---|---|
@@ -112,6 +112,7 @@ TESTCOUNT automated tests, including these attempts to break it:
 - The ranking of learners holds for these scenarios and one model setting. Nothing was tuned.
 - The Hillstrom splits reuse the same people. "30 of 30" shows stability, not 30 separate tests.
 - Scores are not reliable for one person. Their typical error is often as large as the real differences between people.
+- Group effects have one interval each, with no correction for reading many groups. Expect some to miss.
 - No treatment costs, no revenue, two arms only. If treatment is free and helps everyone, treat everyone.
 
 ## Commands
