@@ -82,3 +82,5 @@ Python, NumPy and scikit-learn. The server is the standard library's, and the pa
 Treatment costs, more than two arms, revenue claims, tuning, online learning, causal forests, sensitivity analysis for hidden confounding.
 
 ## Changes after results were seen
+
+- **2026-12-24, before the first benchmark:** a single trial run (seed 1) showed that the first version of `hidden` was too mild to mislead anyone. The unrecorded trait now moves the treatment probability on mobile between 10% and 90%, not 25% and 75%. The scenario exists to show the failure, so this changes the example and not a finding. No other scenario or setting was changed.
