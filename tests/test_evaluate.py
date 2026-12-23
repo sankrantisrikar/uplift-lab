@@ -72,6 +72,15 @@ def test_the_whole_curve_band_is_wider_than_one_interval():
     assert curve.band[15] > 1.2 * Z * curve.gain_se[15]
 
 
+def test_no_verdict_where_too_few_people_responded():
+    """200 treated people, picking the top 2%: about four of them, often with no responder."""
+    data = generate("imbalanced", 4000, 0)
+    curve = evaluate(data.effect, person_values(data))
+    assert not curve.enough[1] and curve.enough[15]
+    assert verdict(0.03, 0.01, enough=False) == "cannot tell"
+    assert evaluate(data.effect, person_values(data), min_responders=0).enough.all()
+
+
 def test_shuffled_treatment_shows_no_gain_even_for_a_perfect_score():
     data = generate("clear", 50_000, 4)
     data.treated = np.random.default_rng(0).permutation(data.treated)

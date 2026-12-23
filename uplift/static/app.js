@@ -80,6 +80,7 @@ function render() {
 
 function renderBudget() {
   if (!result) return;
+  $("results").dataset.model = state.model;
   const i = state.budget, budget = result.budgets[i], model = result.models[state.model];
   $("budget").value = i;
   $("budget-text").textContent = percent(budget);
@@ -90,7 +91,8 @@ function renderBudget() {
   $("gain").textContent = `${signed(model.gain[i])} ${unit()} per 1,000 customers, compared with treating a random ${percent(budget)}`;
   $("range").textContent = `95% band ${between(model.gain[i], model.band[i])}.`
     + (model.true_gain ? ` The truth is ${signed(model.true_gain[i])}.` : "")
-    + (word === "not reliable" ? ` ${percent(result.without_overlap)} of customers were almost always or almost never treated, so there is nobody to compare them with.` : "");
+    + (word === "not reliable" ? ` ${percent(result.without_overlap)} of customers were almost always or almost never treated, so there is almost nobody to compare them with.` : "")
+    + (model.enough[i] || i === 0 || i === result.budgets.length - 1 ? "" : " Too few people responded at this budget for the band to be trusted.");
   drawValue();
   drawGain();
   $("who-note").textContent = `Share of each group treated at this budget. The line marks what random picking would give every group. Effect: extra ${unit()} if 1,000 people in the group are treated, with its 95% interval.`;
@@ -199,8 +201,12 @@ function frame(holder, height, low, high, name) {
   }
   holder.replaceChildren(root);
   const line = (values, kind) => root.append(svg("path", { d: "M" + values.map((v, k) => `${x(k)},${y(v)}`).join("L"), class: `line ${kind}` }));
-  const area = (middle, half, kind) => root.append(svg("path", { class: kind, d: "M" + middle.map((v, k) => `${x(k)},${y(v + half[k])}`).join("L")
-    + "L" + middle.map((v, k) => `${x(k)},${y(v - half[k])}`).reverse().join("L") + "Z" }));
+  const area = (middle, half, kind, shown) => {
+    const points = [...middle.keys()].filter((k) => !shown || shown[k]);
+    if (points.length < 2) return;
+    root.append(svg("path", { class: kind, d: "M" + [...points.map((k) => `${x(k)},${y(middle[k] + half[k])}`),
+      ...points.reverse().map((k) => `${x(k)},${y(middle[k] - half[k])}`)].join("L") + "Z" }));
+  };
   const mark = (value) => {
     const k = state.budget;
     root.append(svg("line", { x1: x(k), x2: x(k), y1: TOP, y2: height - BOTTOM, class: "marker" }),
@@ -227,8 +233,8 @@ function drawGain() {
   const all = [0, ...Object.values(result.models).flatMap((m) => m.gain.flatMap((v, k) => [v - m.band[k], v + m.band[k]]))];
   const plot = frame($("gain-plot"), 210, Math.min(...all), Math.max(...all),
     `Gain over random by budget. At ${percent(result.budgets[i])}: ${signed(model.gain[i])}, band ${between(model.gain[i], model.band[i])}.`);
-  plot.area(model.gain, model.band, "outer");
-  plot.area(model.gain, model.half, "inner");
+  plot.area(model.gain, model.band, "outer", model.enough);
+  plot.area(model.gain, model.half, "inner", model.enough);
   plot.line(model.gain.map(() => 0), "random");
   if (model.true_gain) plot.line(model.true_gain, "truth");
   plot.line(model.gain, "model");
@@ -239,10 +245,10 @@ function drawGain() {
 const STEPS = [
   { set: { scenario: "clear", model: "DR", budget: 15 }, look: "answer", title: "You can only treat 30% of customers",
     text: "These customers are synthetic. Half were treated at random. The DR-learner studied one half and picks who to treat in the other. The verdict asks: is that better than picking 30% at random?" },
-  { set: { scenario: "clear", model: "DR", budget: 35 }, look: "curves", title: "A bigger budget is not a bigger win",
-    text: "At 70% the ranking has run out of people who gain much, so its edge over random shrinks. At 0% and 100% there is no edge at all: everyone gets the same." },
-  { set: { scenario: "trap", model: "response", budget: 15 }, look: "answer", title: "The popular shortcut can backfire",
-    text: "The response model picks people likely to order. Here they would order anyway, so it does worse than random. Treating people by predicted response is not the same as treating them by effect." },
+  { set: { scenario: "clear", model: "DR", budget: 35 }, look: "answer", title: "A bigger budget is not a bigger win",
+    text: "At 70% the ranking has run out of people who gain much, so its edge over random shrinks until this much data cannot show it. At 0% and 100% there is no edge at all: everyone gets the same." },
+  { set: { scenario: "trap", model: "response", budget: 15, size: 32000 }, look: "answer", title: "The popular shortcut can backfire",
+    text: "The response model picks people likely to order. Here they would order anyway, so it does worse than random. It took 32,000 customers to see this: with 8,000 the lab could not tell." },
   { set: { scenario: "flat", model: "DR", budget: 15 }, look: "answer", title: "Sometimes there is nobody better to pick",
     text: "Treatment works, but equally for everyone. The true gain is zero at every budget. The right answer is \"cannot tell\", not a story about a winning segment." },
   { set: { scenario: "poor_overlap", model: "DR", budget: 15 }, look: "answer", title: "The lab refuses to answer",
@@ -257,7 +263,7 @@ let step = 0;
 function showStep(index) {
   step = index;
   const { set, look, title, text } = STEPS[index];
-  Object.assign(state, set, { size: 8000, seed: 1 });
+  Object.assign(state, { size: 8000, seed: 1 }, set);
   $("guide").hidden = false;
   $("guide-count").textContent = `${REPLAY ? "Recorded replay. " : ""}Step ${index + 1} of ${STEPS.length}`;
   $("guide-title").textContent = title;
@@ -310,7 +316,7 @@ function fillControls() {
 
 function listen() {
   $("controls").addEventListener("submit", (event) => event.preventDefault());
-  $("scenario").addEventListener("change", (event) => { state.scenario = event.target.value; syncControls(); load(); });
+  $("scenario").addEventListener("change", (event) => { state.scenario = event.target.value; if (REPLAY) state.size = 8000; syncControls(); load(); });
   $("size").addEventListener("change", (event) => { state.size = Number(event.target.value); load(); });
   $("model").addEventListener("change", (event) => { state.model = event.target.value; if (result) { renderLegend(); renderBudget(); } });
   $("redraw").addEventListener("click", () => { state.seed = (state.seed + 1) % (options.max_seed + 1); load(); });

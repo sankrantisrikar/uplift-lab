@@ -57,7 +57,7 @@ def run_split(data: Dataset, segments: list, seed: int, truth: Dataset | None = 
         curve = evaluate(score, people, seed=seed)
         chance = treat_top(score, BUDGETS)
         model = {
-            "gain": curve.gain, "half": Z * curve.gain_se, "band": curve.band,
+            "gain": curve.gain, "half": Z * curve.gain_se, "band": curve.band, "enough": curve.enough,
             "value": curve.value, "value_half": Z * curve.value_se,
             "area": curve.area, "area_half": Z * curve.area_se,
             "versus_response": np.array([compare(score, scores["response"], people, b) for b in BUDGETS]).T,
@@ -83,8 +83,9 @@ def run_split(data: Dataset, segments: list, seed: int, truth: Dataset | None = 
 def add_verdicts(result: dict) -> dict:
     """The verdict uses the whole-curve band, because a slider invites picking the best-looking budget."""
     for model in result["models"].values():
-        model["verdict"] = [verdict(gain, band, result["without_overlap"])
-                            for gain, band in zip(np.round(model["gain"], 12), model["band"], strict=True)]
+        model["verdict"] = [
+            verdict(gain, band, result["without_overlap"], enough)
+            for gain, band, enough in zip(np.round(model["gain"], 12), model["band"], model["enough"], strict=True)]
     return result
 
 

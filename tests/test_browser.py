@@ -11,7 +11,7 @@ playwright = pytest.importorskip("playwright.sync_api")
 REPLAY = Path(__file__).resolve().parent.parent / "docs" / "demo"
 READY = "body[data-state=ready]"
 SLOW = 60_000
-STEP_VERDICTS = ["Better", "Better", "Worse", "Cannot tell", "Not reliable", "Better", None]
+STEP_VERDICTS = ["Better", "Cannot tell", "Worse", "Cannot tell", "Not reliable", "Better", None]
 
 
 @pytest.fixture(scope="module")

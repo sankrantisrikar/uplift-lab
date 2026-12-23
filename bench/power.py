@@ -24,7 +24,7 @@ def one_run(name: str, n: int, seed: int) -> tuple:
     truth = generate(name, TRUTH_SIZE, TRUTH_SEED)
     score = dr_learner(train, seed)
     curve = evaluate(score(test.X), person_values(test, seed), BUDGET, seed)
-    word = verdict(round(curve.gain[0], 12), Z * curve.gain_se[0])
+    word = verdict(round(curve.gain[0], 12), Z * curve.gain_se[0], enough=curve.enough[0])
     return word, true_gain(score(truth.X), truth.effect, 0.3), curve.gain_se[0]
 
 

@@ -27,6 +27,8 @@ def one_split(arm: str, outcome: str, seed: int, shuffle: bool = False) -> dict:
 def median_of(results: list):
     """The median over splits of every number in the result."""
     first = results[0]
+    if isinstance(first, np.ndarray) and first.dtype == bool:
+        return np.median(np.array(results, dtype=float), axis=0) >= 1  # enough in most splits
     if isinstance(first, dict):
         return {key: median_of([result[key] for result in results]) for key in first if key != "verdict"}
     if isinstance(first, list) and first and isinstance(first[0], dict):
@@ -50,10 +52,13 @@ def balance(arm: str) -> dict:
 
 def verdict_counts(results: list, model: str, key: str) -> list[int]:
     """Splits where the gain at 30% is above, not separable from, and below zero (interval for one budget)."""
-    if key == "gain":
-        pairs = [(r["models"][model]["gain"][BUDGET], r["models"][model]["half"][BUDGET]) for r in results]
-    else:
-        pairs = [r["models"][model]["versus_response"][:, BUDGET] for r in results]
+    pairs = []
+    for models in (r["models"] for r in results):
+        gain, half = models[model]["versus_response"][:, BUDGET]
+        if key == "gain":
+            gain, half = models[model]["gain"][BUDGET], models[model]["half"][BUDGET]
+        enough = models[model]["enough"][BUDGET] and models["response"]["enough"][BUDGET]
+        pairs.append((gain, half if enough else np.inf))
     above, below = sum(g > h for g, h in pairs), sum(g < -h for g, h in pairs)
     return [int(above), len(pairs) - int(above + below), int(below)]
 
@@ -70,6 +75,7 @@ def main() -> None:
                 "treat_nobody": value[0], "treat_everyone": value[-1],
                 "models": {model: {
                     "gain": middle["models"][model]["gain"][BUDGET], "half": middle["models"][model]["half"][BUDGET],
+                    "enough_responders": middle["models"][model]["enough"][BUDGET],
                     "gain_range": [f(r["models"][model]["gain"][BUDGET] for r in results) for f in (min, max)],
                     "splits_better_unclear_worse": verdict_counts(results, model, "gain"),
                     "versus_response": middle["models"][model]["versus_response"][:, BUDGET],

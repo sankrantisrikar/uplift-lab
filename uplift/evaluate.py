@@ -14,6 +14,7 @@ from .learners import classify, cross_fit, doubly_robust_effect, make_folds, reg
 
 Z = 1.959964
 BUDGETS = np.linspace(0, 1, 51)
+MIN_RESPONDERS = 10  # needed in each arm, among those picked and among those left out
 OVERLAP_EDGE, OVERLAP_LIMIT = 0.05, 0.05  # at most 5% of people outside [0.05, 0.95]
 
 
@@ -29,6 +30,8 @@ class PersonValues:
     untreated: np.ndarray
     propensity: np.ndarray
     estimated: bool  # was the propensity estimated from data?
+    treated: np.ndarray
+    responded: np.ndarray
 
     def share_without_overlap(self) -> float:
         outside = (self.propensity < OVERLAP_EDGE) | (self.propensity > 1 - OVERLAP_EDGE)
@@ -47,7 +50,8 @@ def person_values(data: Dataset, seed: int = 0, method: str | None = None) -> Pe
     else:
         # Subtracting any constant leaves the target unchanged. The mean outcome removes most noise.
         m0 = m1 = np.full(len(data), y.mean() if method == "ipw" else 0.0)
-    return PersonValues(doubly_robust_effect(y, t, e, m0, m1), m0 + (1 - t) * (y - m0) / (1 - e), e, estimated)
+    return PersonValues(doubly_robust_effect(y, t, e, m0, m1), m0 + (1 - t) * (y - m0) / (1 - e), e, estimated,
+                        t, y != 0)
 
 
 def treat_top(score: np.ndarray, budget: float | np.ndarray) -> np.ndarray:
@@ -66,12 +70,16 @@ def treat_top(score: np.ndarray, budget: float | np.ndarray) -> np.ndarray:
 
 @dataclass
 class Curve:
-    """Estimates at each budget. `band` is the wider half-width that covers the whole curve."""
+    """Estimates at each budget. `band` is the wider half-width that covers the whole curve.
+
+    Where `enough` is false, too few people responded for any interval to be trusted.
+    """
 
     budgets: np.ndarray
     gain: np.ndarray
     gain_se: np.ndarray
     band: np.ndarray
+    enough: np.ndarray
     value: np.ndarray
     value_se: np.ndarray
     area: float  # average gain over all budgets
@@ -81,16 +89,32 @@ class Curve:
         return int(np.argmin(abs(self.budgets - budget)))
 
 
-def evaluate(score: np.ndarray, people: PersonValues, budgets=BUDGETS, seed: int = 0) -> Curve:
+def evaluate(score: np.ndarray, people: PersonValues, budgets=BUDGETS, seed: int = 0,
+             min_responders: float = MIN_RESPONDERS) -> Curve:
     n = len(score)
     chance = treat_top(score, budgets)
     gains = (chance - budgets) * people.effect[:, None]
     values = people.untreated[:, None] + chance * people.effect[:, None]
     gain_se = gains.std(axis=0, ddof=1) / np.sqrt(n)
+    enough = fewest_responders(chance, people) >= min_responders
+    band = band_width(gains[:, enough], gain_se[enough], seed) * gain_se
     area = gains.mean(axis=1)
-    return Curve(np.asarray(budgets), gains.mean(axis=0), gain_se, band_width(gains, gain_se, seed) * gain_se,
+    return Curve(np.asarray(budgets), gains.mean(axis=0), gain_se, band, enough,
                  values.mean(axis=0), values.std(axis=0, ddof=1) / np.sqrt(n),
                  float(area.mean()), float(area.std(ddof=1) / np.sqrt(n)))
+
+
+def fewest_responders(chance: np.ndarray, people: PersonValues) -> np.ndarray:
+    """At each budget, the smallest count of responders in either arm, picked or left out.
+
+    With three treated people and no responder, the estimate is wrong and its standard
+    error is close to zero, so the interval would be confidently wrong.
+    """
+    counts = []
+    for arm in (0, 1):
+        responders = people.responded & (people.treated == arm)
+        counts += [chance[responders].sum(axis=0), (1 - chance[responders]).sum(axis=0)]
+    return np.min(counts, axis=0)
 
 
 def band_width(gains: np.ndarray, se: np.ndarray, seed: int, draws: int = 1000) -> float:
@@ -106,9 +130,11 @@ def band_width(gains: np.ndarray, se: np.ndarray, seed: int, draws: int = 1000) 
     return max(Z, float(np.quantile(np.abs(simulated / se[moving]).max(axis=1), 0.95)))
 
 
-def verdict(gain: float, half_width: float, share_without_overlap: float = 0.0) -> str:
+def verdict(gain: float, half_width: float, share_without_overlap: float = 0.0, enough: bool = True) -> str:
     if share_without_overlap > OVERLAP_LIMIT:
         return "not reliable"
+    if not enough:
+        return "cannot tell"
     if gain - half_width > 0:
         return "better"
     return "worse" if gain + half_width < 0 else "cannot tell"

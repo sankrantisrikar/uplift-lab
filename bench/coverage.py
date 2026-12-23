@@ -45,13 +45,17 @@ def one_batch(name: str, method: str, n: int, simulations: int, batch: int, scor
     for i in range(simulations // BATCHES):
         seed = 1_000_000 + batch * 1000 + i
         sample = generate(name, n, seed)
-        curve = evaluate(score(sample.X), person_values(sample, seed, method), seed=seed)
+        scores, people = score(sample.X), person_values(sample, seed, method)
+        curve = evaluate(scores, people, seed=seed)
+        without_rule = evaluate(scores, people, seed=seed, min_responders=0)
         half = Z * curve.gain_se
         miss = abs(curve.gain - truth)
         rows.append((
-            miss[fixed] <= half[fixed], (miss <= half + 1e-12).all(), (miss <= curve.band + 1e-12).all(),
+            miss[fixed] <= half[fixed], (miss <= half + 1e-12)[curve.enough].all(),
+            (miss <= curve.band + 1e-12)[curve.enough].all(), (miss <= without_rule.band + 1e-12).all(),
             curve.gain[fixed] - truth[fixed], half[fixed], curve.band[fixed],
-            (curve.gain - half > 1e-12).any(), (curve.gain - curve.band > 1e-12).any(), truth[fixed]))
+            (curve.gain - half > 1e-12)[curve.enough].any(), (curve.gain - curve.band > 1e-12)[curve.enough].any(),
+            truth[fixed], curve.enough[fixed], curve.enough[1:-1].mean()))
     return rows
 
 
@@ -66,9 +70,10 @@ def main() -> None:
             "scenario": name, "method": method, "people": n, "simulations": len(columns),
             "covered_at_30": mean[0], "covered_at_30_error": 1.96 * np.sqrt(mean[0] * (1 - mean[0]) / len(columns)),
             "whole_curve_with_pointwise": mean[1], "whole_curve_with_band": mean[2],
-            "bias": mean[3], "half_width": mean[4], "band": mean[5],
-            "any_budget_looks_better_pointwise": mean[6], "any_budget_looks_better_band": mean[7],
-            "true_gain": mean[8]})
+            "whole_curve_with_band_without_responder_rule": mean[3],
+            "bias": mean[4], "half_width": mean[5], "band": mean[6],
+            "any_budget_looks_better_pointwise": mean[7], "any_budget_looks_better_band": mean[8],
+            "true_gain": mean[9], "enough_at_30": mean[10], "budgets_with_enough": mean[11]})
         print(name, method, n, f"covered {mean[0]:.3f}, band {mean[2]:.3f}", flush=True)
     save("coverage", started, load, {"budget": 0.3, "policy": "DR-learner trained once on 4,000 people"},
          {"cases": cases})

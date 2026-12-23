@@ -30,8 +30,8 @@ def one_run(name: str, seed: int) -> dict:
         true = true_gain(predicted, truth.effect, BUDGET)
         row[model] = {
             "true": true, "estimate": gain, "covered": abs(gain - true) <= half,
-            "verdict": verdict(round(gain, 12), half, people.share_without_overlap()),
-            "verdict_ignoring_overlap": verdict(round(gain, 12), half),
+            "verdict": verdict(round(gain, 12), half, people.share_without_overlap(), curve.enough[0]),
+            "verdict_ignoring_overlap": verdict(round(gain, 12), half, enough=curve.enough[0]),
             "versus_response": compare(on_test[model], on_test["response"], people, BUDGET),
             "qini": qini(on_test[model], test) if test.known_propensity else None,
             "pehe": pehe(predicted, truth.effect) if model in LEARNERS else None,

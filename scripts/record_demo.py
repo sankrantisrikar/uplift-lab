@@ -116,6 +116,7 @@ def main() -> None:
         page.wait_for_timeout(1500)
         walk(page)
         paths = ALWAYS + [f"api/run?scenario={name}&n=8000&seed=1" for name in SCENARIOS]
+        paths.append("api/run?scenario=trap&n=32000&seed=1")  # used by step 3
         responses = {path: page.request.get(link + path, timeout=60_000).json() for path in paths}
         context.close()
         browser.close()
