@@ -1,0 +1,1735 @@
+{
+ "about": {
+  "date": "2026-12-23T19:34:04+00:00",
+  "commit": "8bb8e60 plus uncommitted changes",
+  "machine": "Apple M4, 10 cores, Darwin 27.0.0",
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.10.0",
+  "workers": 3,
+  "seconds": 393,
+  "load_average_before_and_after": [
+   8.4,
+   9.2
+  ]
+ },
+ "settings": {
+  "seeds": 100,
+  "people": 8000,
+  "train": 4000,
+  "test": 4000,
+  "budget": 0.3
+ },
+ "scenarios": {
+  "clear": {
+   "average_effect": 0.04681,
+   "effect_spread": 0.06066,
+   "best_possible_gain": 0.02517,
+   "models": {
+    "S": {
+     "true_gain": [
+      0.01936,
+      0.00079
+     ],
+     "true_gain_over_response": [
+      0.01264,
+      0.00076
+     ],
+     "bias": [
+      0.00083,
+      0.00113
+     ],
+     "coverage": 0.96,
+     "verdicts": {
+      "better": 0.87,
+      "cannot tell": 0.13,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.87,
+     "beats_response": 0.45,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.04454,
+      0.00151
+     ],
+     "qini": [
+      0.01191,
+      0.00082
+     ]
+    },
+    "T": {
+     "true_gain": [
+      0.01502,
+      0.00056
+     ],
+     "true_gain_over_response": [
+      0.0083,
+      0.00058
+     ],
+     "bias": [
+      0.00071,
+      0.00115
+     ],
+     "coverage": 0.96,
+     "verdicts": {
+      "better": 0.69,
+      "cannot tell": 0.31,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.69,
+     "beats_response": 0.26,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.07423,
+      0.00117
+     ],
+     "qini": [
+      0.00942,
+      0.00074
+     ]
+    },
+    "X": {
+     "true_gain": [
+      0.01771,
+      0.00062
+     ],
+     "true_gain_over_response": [
+      0.01099,
+      0.00068
+     ],
+     "bias": [
+      0.00083,
+      0.00112
+     ],
+     "coverage": 0.97,
+     "verdicts": {
+      "better": 0.92,
+      "cannot tell": 0.08,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.92,
+     "beats_response": 0.43,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.05672,
+      0.00122
+     ],
+     "qini": [
+      0.01093,
+      0.00073
+     ]
+    },
+    "R": {
+     "true_gain": [
+      0.01518,
+      0.00062
+     ],
+     "true_gain_over_response": [
+      0.00846,
+      0.00071
+     ],
+     "bias": [
+      0.00061,
+      0.001
+     ],
+     "coverage": 0.97,
+     "verdicts": {
+      "better": 0.78,
+      "cannot tell": 0.22,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.78,
+     "beats_response": 0.28,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.0775,
+      0.00122
+     ],
+     "qini": [
+      0.00965,
+      0.00074
+     ]
+    },
+    "DR": {
+     "true_gain": [
+      0.01509,
+      0.00064
+     ],
+     "true_gain_over_response": [
+      0.00837,
+      0.00073
+     ],
+     "bias": [
+      0.00014,
+      0.00103
+     ],
+     "coverage": 0.99,
+     "verdicts": {
+      "better": 0.75,
+      "cannot tell": 0.25,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.75,
+     "beats_response": 0.26,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.07757,
+      0.00123
+     ],
+     "qini": [
+      0.00962,
+      0.00078
+     ]
+    },
+    "response": {
+     "true_gain": [
+      0.00672,
+      0.00053
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      -0.00043,
+      0.00119
+     ],
+     "coverage": 0.96,
+     "verdicts": {
+      "better": 0.18,
+      "cannot tell": 0.82,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.18,
+     "beats_response": 0.0,
+     "loses_to_response": 0.0,
+     "pehe": null,
+     "qini": [
+      0.00533,
+      0.00078
+     ]
+    }
+   }
+  },
+  "flat": {
+   "average_effect": 0.05,
+   "effect_spread": 0.0,
+   "best_possible_gain": 0.0,
+   "models": {
+    "S": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      0.00012,
+      0.00121
+     ],
+     "coverage": 0.94,
+     "verdicts": {
+      "better": 0.04,
+      "cannot tell": 0.94,
+      "worse": 0.02,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.04,
+     "beats_response": 0.05,
+     "loses_to_response": 0.02,
+     "pehe": [
+      0.03024,
+      0.00096
+     ],
+     "qini": [
+      0.00038,
+      0.00074
+     ]
+    },
+    "T": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      -0.00036,
+      0.00128
+     ],
+     "coverage": 0.92,
+     "verdicts": {
+      "better": 0.04,
+      "cannot tell": 0.92,
+      "worse": 0.04,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.04,
+     "beats_response": 0.03,
+     "loses_to_response": 0.04,
+     "pehe": [
+      0.07282,
+      0.00105
+     ],
+     "qini": [
+      0.00014,
+      0.00081
+     ]
+    },
+    "X": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      0.00015,
+      0.00122
+     ],
+     "coverage": 0.92,
+     "verdicts": {
+      "better": 0.04,
+      "cannot tell": 0.92,
+      "worse": 0.04,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.04,
+     "beats_response": 0.01,
+     "loses_to_response": 0.03,
+     "pehe": [
+      0.05363,
+      0.00107
+     ],
+     "qini": [
+      9e-05,
+      0.00081
+     ]
+    },
+    "R": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      0.0005,
+      0.00116
+     ],
+     "coverage": 0.95,
+     "verdicts": {
+      "better": 0.03,
+      "cannot tell": 0.95,
+      "worse": 0.02,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.03,
+     "beats_response": 0.03,
+     "loses_to_response": 0.02,
+     "pehe": [
+      0.07517,
+      0.00114
+     ],
+     "qini": [
+      0.00038,
+      0.00076
+     ]
+    },
+    "DR": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      0.00052,
+      0.00114
+     ],
+     "coverage": 0.97,
+     "verdicts": {
+      "better": 0.02,
+      "cannot tell": 0.97,
+      "worse": 0.01,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.02,
+     "beats_response": 0.04,
+     "loses_to_response": 0.01,
+     "pehe": [
+      0.07473,
+      0.00108
+     ],
+     "qini": [
+      0.00042,
+      0.00081
+     ]
+    },
+    "response": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      -0.00042,
+      0.0013
+     ],
+     "coverage": 0.94,
+     "verdicts": {
+      "better": 0.02,
+      "cannot tell": 0.94,
+      "worse": 0.04,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.02,
+     "beats_response": 0.0,
+     "loses_to_response": 0.0,
+     "pehe": null,
+     "qini": [
+      -0.00039,
+      0.00078
+     ]
+    }
+   }
+  },
+  "weak": {
+   "average_effect": 0.0346,
+   "effect_spread": 0.00758,
+   "best_possible_gain": 0.00315,
+   "models": {
+    "S": {
+     "true_gain": [
+      0.00013,
+      8e-05
+     ],
+     "true_gain_over_response": [
+      8e-05,
+      9e-05
+     ],
+     "bias": [
+      0.00088,
+      0.00109
+     ],
+     "coverage": 0.94,
+     "verdicts": {
+      "better": 0.02,
+      "cannot tell": 0.95,
+      "worse": 0.03,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.02,
+     "beats_response": 0.01,
+     "loses_to_response": 0.04,
+     "pehe": [
+      0.0266,
+      0.00077
+     ],
+     "qini": [
+      0.00087,
+      0.00073
+     ]
+    },
+    "T": {
+     "true_gain": [
+      0.00013,
+      6e-05
+     ],
+     "true_gain_over_response": [
+      8e-05,
+      6e-05
+     ],
+     "bias": [
+      -0.00054,
+      0.00112
+     ],
+     "coverage": 0.94,
+     "verdicts": {
+      "better": 0.03,
+      "cannot tell": 0.94,
+      "worse": 0.03,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.03,
+     "beats_response": 0.01,
+     "loses_to_response": 0.01,
+     "pehe": [
+      0.07177,
+      0.00116
+     ],
+     "qini": [
+      -7e-05,
+      0.00076
+     ]
+    },
+    "X": {
+     "true_gain": [
+      0.00017,
+      7e-05
+     ],
+     "true_gain_over_response": [
+      0.00012,
+      8e-05
+     ],
+     "bias": [
+      0.00014,
+      0.00119
+     ],
+     "coverage": 0.93,
+     "verdicts": {
+      "better": 0.04,
+      "cannot tell": 0.93,
+      "worse": 0.03,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.04,
+     "beats_response": 0.02,
+     "loses_to_response": 0.02,
+     "pehe": [
+      0.05291,
+      0.0011
+     ],
+     "qini": [
+      0.0001,
+      0.0008
+     ]
+    },
+    "R": {
+     "true_gain": [
+      0.00014,
+      7e-05
+     ],
+     "true_gain_over_response": [
+      9e-05,
+      7e-05
+     ],
+     "bias": [
+      -7e-05,
+      0.00119
+     ],
+     "coverage": 0.9,
+     "verdicts": {
+      "better": 0.04,
+      "cannot tell": 0.91,
+      "worse": 0.05,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.04,
+     "beats_response": 0.04,
+     "loses_to_response": 0.02,
+     "pehe": [
+      0.07381,
+      0.00116
+     ],
+     "qini": [
+      0.0003,
+      0.00077
+     ]
+    },
+    "DR": {
+     "true_gain": [
+      0.00013,
+      7e-05
+     ],
+     "true_gain_over_response": [
+      8e-05,
+      7e-05
+     ],
+     "bias": [
+      0.00041,
+      0.00115
+     ],
+     "coverage": 0.95,
+     "verdicts": {
+      "better": 0.03,
+      "cannot tell": 0.96,
+      "worse": 0.01,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.03,
+     "beats_response": 0.05,
+     "loses_to_response": 0.02,
+     "pehe": [
+      0.07389,
+      0.00114
+     ],
+     "qini": [
+      0.0003,
+      0.00079
+     ]
+    },
+    "response": {
+     "true_gain": [
+      5e-05,
+      3e-05
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      -0.00042,
+      0.00126
+     ],
+     "coverage": 0.95,
+     "verdicts": {
+      "better": 0.03,
+      "cannot tell": 0.95,
+      "worse": 0.02,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.03,
+     "beats_response": 0.0,
+     "loses_to_response": 0.0,
+     "pehe": null,
+     "qini": [
+      -0.00021,
+      0.00077
+     ]
+    }
+   }
+  },
+  "trap": {
+   "average_effect": 0.0633,
+   "effect_spread": 0.03976,
+   "best_possible_gain": 0.0132,
+   "models": {
+    "S": {
+     "true_gain": [
+      0.01064,
+      0.0004
+     ],
+     "true_gain_over_response": [
+      0.02486,
+      0.00042
+     ],
+     "bias": [
+      -0.00015,
+      0.00123
+     ],
+     "coverage": 0.94,
+     "verdicts": {
+      "better": 0.41,
+      "cannot tell": 0.59,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.41,
+     "beats_response": 0.67,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.0308,
+      0.0013
+     ],
+     "qini": [
+      0.00931,
+      0.00083
+     ]
+    },
+    "T": {
+     "true_gain": [
+      0.00497,
+      0.00036
+     ],
+     "true_gain_over_response": [
+      0.0192,
+      0.00037
+     ],
+     "bias": [
+      -0.00057,
+      0.00137
+     ],
+     "coverage": 0.91,
+     "verdicts": {
+      "better": 0.09,
+      "cannot tell": 0.9,
+      "worse": 0.01,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.09,
+     "beats_response": 0.44,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.08371,
+      0.00132
+     ],
+     "qini": [
+      0.00433,
+      0.00092
+     ]
+    },
+    "X": {
+     "true_gain": [
+      0.00606,
+      0.00043
+     ],
+     "true_gain_over_response": [
+      0.02029,
+      0.00044
+     ],
+     "bias": [
+      -0.00029,
+      0.00125
+     ],
+     "coverage": 0.95,
+     "verdicts": {
+      "better": 0.14,
+      "cannot tell": 0.86,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.14,
+     "beats_response": 0.48,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.06229,
+      0.00123
+     ],
+     "qini": [
+      0.00553,
+      0.00084
+     ]
+    },
+    "R": {
+     "true_gain": [
+      0.00419,
+      0.0004
+     ],
+     "true_gain_over_response": [
+      0.01842,
+      0.00041
+     ],
+     "bias": [
+      0.00027,
+      0.00131
+     ],
+     "coverage": 0.97,
+     "verdicts": {
+      "better": 0.13,
+      "cannot tell": 0.86,
+      "worse": 0.01,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.13,
+     "beats_response": 0.47,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.08553,
+      0.00131
+     ],
+     "qini": [
+      0.00447,
+      0.00086
+     ]
+    },
+    "DR": {
+     "true_gain": [
+      0.00427,
+      0.00038
+     ],
+     "true_gain_over_response": [
+      0.0185,
+      0.00039
+     ],
+     "bias": [
+      0.00047,
+      0.00123
+     ],
+     "coverage": 0.97,
+     "verdicts": {
+      "better": 0.12,
+      "cannot tell": 0.87,
+      "worse": 0.01,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.12,
+     "beats_response": 0.53,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.0853,
+      0.00124
+     ],
+     "qini": [
+      0.00459,
+      0.00087
+     ]
+    },
+    "response": {
+     "true_gain": [
+      -0.01423,
+      8e-05
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      -0.00092,
+      0.00131
+     ],
+     "coverage": 0.99,
+     "verdicts": {
+      "better": 0.0,
+      "cannot tell": 0.41,
+      "worse": 0.59,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.0,
+     "beats_response": 0.0,
+     "loses_to_response": 0.0,
+     "pehe": null,
+     "qini": [
+      -0.01053,
+      0.00077
+     ]
+    }
+   }
+  },
+  "aligned": {
+   "average_effect": 0.0667,
+   "effect_spread": 0.03976,
+   "best_possible_gain": 0.01512,
+   "models": {
+    "S": {
+     "true_gain": [
+      0.01175,
+      0.00051
+     ],
+     "true_gain_over_response": [
+      -0.00274,
+      0.00052
+     ],
+     "bias": [
+      -0.00086,
+      0.00134
+     ],
+     "coverage": 0.95,
+     "verdicts": {
+      "better": 0.38,
+      "cannot tell": 0.62,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.38,
+     "beats_response": 0.01,
+     "loses_to_response": 0.07,
+     "pehe": [
+      0.03446,
+      0.00133
+     ],
+     "qini": [
+      0.00793,
+      0.00096
+     ]
+    },
+    "T": {
+     "true_gain": [
+      0.00754,
+      0.00035
+     ],
+     "true_gain_over_response": [
+      -0.00695,
+      0.00036
+     ],
+     "bias": [
+      -0.00147,
+      0.00123
+     ],
+     "coverage": 0.96,
+     "verdicts": {
+      "better": 0.12,
+      "cannot tell": 0.87,
+      "worse": 0.01,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.12,
+     "beats_response": 0.0,
+     "loses_to_response": 0.16,
+     "pehe": [
+      0.07918,
+      0.00125
+     ],
+     "qini": [
+      0.0044,
+      0.00078
+     ]
+    },
+    "X": {
+     "true_gain": [
+      0.00846,
+      0.00042
+     ],
+     "true_gain_over_response": [
+      -0.00603,
+      0.00043
+     ],
+     "bias": [
+      -0.00082,
+      0.0013
+     ],
+     "coverage": 0.96,
+     "verdicts": {
+      "better": 0.2,
+      "cannot tell": 0.8,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.2,
+     "beats_response": 0.0,
+     "loses_to_response": 0.13,
+     "pehe": [
+      0.05894,
+      0.0012
+     ],
+     "qini": [
+      0.00525,
+      0.00085
+     ]
+    },
+    "R": {
+     "true_gain": [
+      0.00672,
+      0.00037
+     ],
+     "true_gain_over_response": [
+      -0.00777,
+      0.00038
+     ],
+     "bias": [
+      -0.00065,
+      0.00135
+     ],
+     "coverage": 0.94,
+     "verdicts": {
+      "better": 0.17,
+      "cannot tell": 0.83,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.17,
+     "beats_response": 0.0,
+     "loses_to_response": 0.19,
+     "pehe": [
+      0.08062,
+      0.00124
+     ],
+     "qini": [
+      0.00375,
+      0.00076
+     ]
+    },
+    "DR": {
+     "true_gain": [
+      0.00676,
+      0.00038
+     ],
+     "true_gain_over_response": [
+      -0.00773,
+      0.00039
+     ],
+     "bias": [
+      -0.00083,
+      0.00124
+     ],
+     "coverage": 0.96,
+     "verdicts": {
+      "better": 0.12,
+      "cannot tell": 0.88,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.12,
+     "beats_response": 0.0,
+     "loses_to_response": 0.16,
+     "pehe": [
+      0.08062,
+      0.00121
+     ],
+     "qini": [
+      0.00374,
+      0.00079
+     ]
+    },
+    "response": {
+     "true_gain": [
+      0.01449,
+      7e-05
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      -0.00094,
+      0.00134
+     ],
+     "coverage": 0.97,
+     "verdicts": {
+      "better": 0.45,
+      "cannot tell": 0.55,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.45,
+     "beats_response": 0.0,
+     "loses_to_response": 0.0,
+     "pehe": null,
+     "qini": [
+      0.01004,
+      0.00074
+     ]
+    }
+   }
+  },
+  "imbalanced": {
+   "average_effect": 0.04681,
+   "effect_spread": 0.06066,
+   "best_possible_gain": 0.02517,
+   "models": {
+    "S": {
+     "true_gain": [
+      0.00619,
+      0.0014
+     ],
+     "true_gain_over_response": [
+      0.00597,
+      0.00142
+     ],
+     "bias": [
+      0.00076,
+      0.00252
+     ],
+     "coverage": 0.97,
+     "verdicts": {
+      "better": 0.07,
+      "cannot tell": 0.92,
+      "worse": 0.01,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.07,
+     "beats_response": 0.07,
+     "loses_to_response": 0.01,
+     "pehe": [
+      0.0674,
+      0.00233
+     ],
+     "qini": [
+      0.00482,
+      0.00175
+     ]
+    },
+    "T": {
+     "true_gain": [
+      0.00803,
+      0.00102
+     ],
+     "true_gain_over_response": [
+      0.0078,
+      0.00101
+     ],
+     "bias": [
+      -0.00021,
+      0.00255
+     ],
+     "coverage": 0.95,
+     "verdicts": {
+      "better": 0.06,
+      "cannot tell": 0.92,
+      "worse": 0.02,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.06,
+     "beats_response": 0.08,
+     "loses_to_response": 0.02,
+     "pehe": [
+      0.11447,
+      0.00331
+     ],
+     "qini": [
+      0.00581,
+      0.0017
+     ]
+    },
+    "X": {
+     "true_gain": [
+      0.00874,
+      0.0011
+     ],
+     "true_gain_over_response": [
+      0.00851,
+      0.00109
+     ],
+     "bias": [
+      0.0001,
+      0.0026
+     ],
+     "coverage": 0.97,
+     "verdicts": {
+      "better": 0.09,
+      "cannot tell": 0.91,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.09,
+     "beats_response": 0.09,
+     "loses_to_response": 0.01,
+     "pehe": [
+      0.10636,
+      0.00348
+     ],
+     "qini": [
+      0.00667,
+      0.00174
+     ]
+    },
+    "R": {
+     "true_gain": [
+      0.00489,
+      0.00071
+     ],
+     "true_gain_over_response": [
+      0.00467,
+      0.00074
+     ],
+     "bias": [
+      -0.00019,
+      0.00289
+     ],
+     "coverage": 0.93,
+     "verdicts": {
+      "better": 0.05,
+      "cannot tell": 0.92,
+      "worse": 0.03,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.05,
+     "beats_response": 0.09,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.19517,
+      0.00538
+     ],
+     "qini": [
+      0.00391,
+      0.00172
+     ]
+    },
+    "DR": {
+     "true_gain": [
+      0.00562,
+      0.00077
+     ],
+     "true_gain_over_response": [
+      0.0054,
+      0.00079
+     ],
+     "bias": [
+      0.00274,
+      0.00255
+     ],
+     "coverage": 0.97,
+     "verdicts": {
+      "better": 0.08,
+      "cannot tell": 0.91,
+      "worse": 0.01,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.08,
+     "beats_response": 0.09,
+     "loses_to_response": 0.01,
+     "pehe": [
+      0.18596,
+      0.00341
+     ],
+     "qini": [
+      0.00594,
+      0.00168
+     ]
+    },
+    "response": {
+     "true_gain": [
+      0.00022,
+      0.00026
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      -0.00162,
+      0.00288
+     ],
+     "coverage": 0.94,
+     "verdicts": {
+      "better": 0.0,
+      "cannot tell": 0.94,
+      "worse": 0.06,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.0,
+     "beats_response": 0.0,
+     "loses_to_response": 0.0,
+     "pehe": null,
+     "qini": [
+      -0.00036,
+      0.0015
+     ]
+    }
+   }
+  },
+  "confounded": {
+   "average_effect": 0.04681,
+   "effect_spread": 0.06066,
+   "best_possible_gain": 0.02517,
+   "models": {
+    "S": {
+     "true_gain": [
+      0.01827,
+      0.00086
+     ],
+     "true_gain_over_response": [
+      0.00945,
+      0.00093
+     ],
+     "bias": [
+      0.00029,
+      0.00125
+     ],
+     "coverage": 0.94,
+     "verdicts": {
+      "better": 0.79,
+      "cannot tell": 0.21,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.79,
+     "beats_response": 0.32,
+     "loses_to_response": 0.01,
+     "pehe": [
+      0.04599,
+      0.00154
+     ],
+     "qini": null
+    },
+    "T": {
+     "true_gain": [
+      0.01487,
+      0.00056
+     ],
+     "true_gain_over_response": [
+      0.00606,
+      0.00064
+     ],
+     "bias": [
+      0.00133,
+      0.00119
+     ],
+     "coverage": 0.98,
+     "verdicts": {
+      "better": 0.71,
+      "cannot tell": 0.29,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.71,
+     "beats_response": 0.22,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.07635,
+      0.00138
+     ],
+     "qini": null
+    },
+    "X": {
+     "true_gain": [
+      0.01673,
+      0.00071
+     ],
+     "true_gain_over_response": [
+      0.00791,
+      0.00082
+     ],
+     "bias": [
+      0.00099,
+      0.00114
+     ],
+     "coverage": 0.96,
+     "verdicts": {
+      "better": 0.78,
+      "cannot tell": 0.22,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.78,
+     "beats_response": 0.21,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.05955,
+      0.00147
+     ],
+     "qini": null
+    },
+    "R": {
+     "true_gain": [
+      0.01442,
+      0.00071
+     ],
+     "true_gain_over_response": [
+      0.0056,
+      0.00084
+     ],
+     "bias": [
+      0.00142,
+      0.00126
+     ],
+     "coverage": 0.94,
+     "verdicts": {
+      "better": 0.68,
+      "cannot tell": 0.32,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.68,
+     "beats_response": 0.18,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.08128,
+      0.00143
+     ],
+     "qini": null
+    },
+    "DR": {
+     "true_gain": [
+      0.01431,
+      0.00077
+     ],
+     "true_gain_over_response": [
+      0.0055,
+      0.00088
+     ],
+     "bias": [
+      0.00106,
+      0.00127
+     ],
+     "coverage": 0.93,
+     "verdicts": {
+      "better": 0.67,
+      "cannot tell": 0.33,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.67,
+     "beats_response": 0.18,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.08472,
+      0.00147
+     ],
+     "qini": null
+    },
+    "response": {
+     "true_gain": [
+      0.00882,
+      0.00052
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      4e-05,
+      0.00145
+     ],
+     "coverage": 0.93,
+     "verdicts": {
+      "better": 0.27,
+      "cannot tell": 0.72,
+      "worse": 0.01,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.27,
+     "beats_response": 0.0,
+     "loses_to_response": 0.0,
+     "pehe": null,
+     "qini": null
+    }
+   }
+  },
+  "poor_overlap": {
+   "average_effect": 0.04681,
+   "effect_spread": 0.06066,
+   "best_possible_gain": 0.02517,
+   "models": {
+    "S": {
+     "true_gain": [
+      0.01194,
+      0.00099
+     ],
+     "true_gain_over_response": [
+      0.00327,
+      0.00089
+     ],
+     "bias": [
+      0.00201,
+      0.00182
+     ],
+     "coverage": 0.95,
+     "verdicts": {
+      "better": 0.0,
+      "cannot tell": 0.0,
+      "worse": 0.0,
+      "not reliable": 1.0
+     },
+     "better_if_overlap_ignored": 0.32,
+     "beats_response": 0.09,
+     "loses_to_response": 0.01,
+     "pehe": [
+      0.05779,
+      0.00152
+     ],
+     "qini": null
+    },
+    "T": {
+     "true_gain": [
+      0.01309,
+      0.00062
+     ],
+     "true_gain_over_response": [
+      0.00442,
+      0.00063
+     ],
+     "bias": [
+      0.00125,
+      0.00176
+     ],
+     "coverage": 0.97,
+     "verdicts": {
+      "better": 0.0,
+      "cannot tell": 0.0,
+      "worse": 0.0,
+      "not reliable": 1.0
+     },
+     "better_if_overlap_ignored": 0.35,
+     "beats_response": 0.11,
+     "loses_to_response": 0.02,
+     "pehe": [
+      0.08593,
+      0.00173
+     ],
+     "qini": null
+    },
+    "X": {
+     "true_gain": [
+      0.01439,
+      0.00084
+     ],
+     "true_gain_over_response": [
+      0.00573,
+      0.00087
+     ],
+     "bias": [
+      0.00111,
+      0.0018
+     ],
+     "coverage": 0.96,
+     "verdicts": {
+      "better": 0.0,
+      "cannot tell": 0.0,
+      "worse": 0.0,
+      "not reliable": 1.0
+     },
+     "better_if_overlap_ignored": 0.42,
+     "beats_response": 0.1,
+     "loses_to_response": 0.01,
+     "pehe": [
+      0.06959,
+      0.00188
+     ],
+     "qini": null
+    },
+    "R": {
+     "true_gain": [
+      0.01023,
+      0.00081
+     ],
+     "true_gain_over_response": [
+      0.00157,
+      0.00086
+     ],
+     "bias": [
+      0.00176,
+      0.00171
+     ],
+     "coverage": 0.93,
+     "verdicts": {
+      "better": 0.0,
+      "cannot tell": 0.0,
+      "worse": 0.0,
+      "not reliable": 1.0
+     },
+     "better_if_overlap_ignored": 0.26,
+     "beats_response": 0.08,
+     "loses_to_response": 0.03,
+     "pehe": [
+      0.11909,
+      0.00404
+     ],
+     "qini": null
+    },
+    "DR": {
+     "true_gain": [
+      0.01095,
+      0.00087
+     ],
+     "true_gain_over_response": [
+      0.00229,
+      0.00093
+     ],
+     "bias": [
+      0.0013,
+      0.00173
+     ],
+     "coverage": 0.97,
+     "verdicts": {
+      "better": 0.0,
+      "cannot tell": 0.0,
+      "worse": 0.0,
+      "not reliable": 1.0
+     },
+     "better_if_overlap_ignored": 0.31,
+     "beats_response": 0.06,
+     "loses_to_response": 0.01,
+     "pehe": [
+      0.1282,
+      0.00404
+     ],
+     "qini": null
+    },
+    "response": {
+     "true_gain": [
+      0.00866,
+      0.00043
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      -0.00083,
+      0.00203
+     ],
+     "coverage": 0.94,
+     "verdicts": {
+      "better": 0.0,
+      "cannot tell": 0.0,
+      "worse": 0.0,
+      "not reliable": 1.0
+     },
+     "better_if_overlap_ignored": 0.19,
+     "beats_response": 0.0,
+     "loses_to_response": 0.0,
+     "pehe": null,
+     "qini": null
+    }
+   }
+  },
+  "hidden": {
+   "average_effect": 0.05,
+   "effect_spread": 0.0,
+   "best_possible_gain": 0.0,
+   "models": {
+    "S": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      0.02834,
+      0.00131
+     ],
+     "coverage": 0.02,
+     "verdicts": {
+      "better": 0.98,
+      "cannot tell": 0.02,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.98,
+     "beats_response": 0.85,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.12319,
+      0.00276
+     ],
+     "qini": null
+    },
+    "T": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      0.02537,
+      0.00127
+     ],
+     "coverage": 0.03,
+     "verdicts": {
+      "better": 0.97,
+      "cannot tell": 0.03,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.97,
+     "beats_response": 0.78,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.15658,
+      0.00247
+     ],
+     "qini": null
+    },
+    "X": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      0.02796,
+      0.00134
+     ],
+     "coverage": 0.02,
+     "verdicts": {
+      "better": 0.98,
+      "cannot tell": 0.02,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.98,
+     "beats_response": 0.84,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.14542,
+      0.00263
+     ],
+     "qini": null
+    },
+    "R": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      0.02568,
+      0.00136
+     ],
+     "coverage": 0.02,
+     "verdicts": {
+      "better": 0.98,
+      "cannot tell": 0.02,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.98,
+     "beats_response": 0.75,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.15873,
+      0.00253
+     ],
+     "qini": null
+    },
+    "DR": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      0.02585,
+      0.0013
+     ],
+     "coverage": 0.03,
+     "verdicts": {
+      "better": 0.97,
+      "cannot tell": 0.03,
+      "worse": 0.0,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.97,
+     "beats_response": 0.77,
+     "loses_to_response": 0.0,
+     "pehe": [
+      0.16028,
+      0.0025
+     ],
+     "qini": null
+    },
+    "response": {
+     "true_gain": [
+      0.0,
+      0.0
+     ],
+     "true_gain_over_response": [
+      0.0,
+      0.0
+     ],
+     "bias": [
+      -0.0003,
+      0.00144
+     ],
+     "coverage": 0.95,
+     "verdicts": {
+      "better": 0.04,
+      "cannot tell": 0.95,
+      "worse": 0.01,
+      "not reliable": 0.0
+     },
+     "better_if_overlap_ignored": 0.04,
+     "beats_response": 0.0,
+     "loses_to_response": 0.0,
+     "pehe": null,
+     "qini": null
+    }
+   }
+  }
+ }
+}

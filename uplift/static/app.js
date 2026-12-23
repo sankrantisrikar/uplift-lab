@@ -93,6 +93,7 @@ function renderBudget() {
     + (word === "not reliable" ? ` ${percent(result.without_overlap)} of customers were almost always or almost never treated, so there is nobody to compare them with.` : "");
   drawValue();
   drawGain();
+  $("who-note").textContent = `Share of each group treated at this budget. The line marks what random picking would give every group. Effect: extra ${unit()} if 1,000 people in the group are treated, with its 95% interval.`;
   renderSegments();
   renderModels();
 }
@@ -124,7 +125,7 @@ function renderSegments() {
     track.append(bar, random);
     const truth = "true_effect" in segment ? `, truth ${signed(segment.true_effect)}` : "";
     row.append(element("span", segment.label), track, element("b", percent(shares[k][i])),
-      element("small", `Effect of treating 1,000: ${signed(segment.effect)} (${between(segment.effect, segment.half)}${truth})`));
+      element("small", `Effect ${signed(segment.effect)} (${between(segment.effect, segment.half)})${truth}`));
     groups.get(segment.group).append(row);
   });
   $("segments").replaceChildren(...groups.values());
@@ -133,7 +134,7 @@ function renderSegments() {
 function renderModels() {
   const i = state.budget, budget = percent(result.budgets[i]);
   const runs = result.synthetic && benchmark.scenarios[result.id].models, last = result.budgets.length - 1;
-  const heads = ["Ranking", `${unit()} per 1,000`, "Gain over random", "95% band", "Verdict", "Gain over response model (95% interval)"];
+  const heads = ["Ranking", `Policy value (${unit()} per 1,000)`, "Gain over random", "95% band", "Verdict", "Gain over response model (95% interval)"];
   if (result.synthetic) heads.push("True gain", "Called better in 100 runs");
   const row = (cells, current) => {
     const line = element("tr");
@@ -193,8 +194,7 @@ function frame(holder, height, low, high, name) {
   }
   for (const k of [0, 10, 20, 30, 40, 50]) {
     const label = svg("text", { x: x(k), y: height - 6, "text-anchor": k === 50 ? "end" : "middle" });
-    label.textContent = percent(result.budgets[k]) + (k === 0 ? " treated" : "");
-    if (k === 0) label.setAttribute("text-anchor", "start");
+    label.textContent = percent(result.budgets[k]);
     root.append(label);
   }
   holder.replaceChildren(root);

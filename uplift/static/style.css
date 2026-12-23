@@ -108,7 +108,8 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 
 .legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: .875rem; color: var(--soft); }
 .legend span { display: inline-flex; align-items: center; gap: .4rem; }
-.plot { position: relative; margin-bottom: var(--s3); cursor: ew-resize; touch-action: pan-y; }
+.axis { text-align: center; color: var(--soft); font-size: .8rem; margin: 0 0 var(--s4); }
+.plot { position: relative; cursor: ew-resize; touch-action: pan-y; }
 .plot svg { display: block; width: 100%; }
 .plot text { font: 400 12px var(--font); fill: var(--soft); }
 .grid { stroke: var(--line); stroke-opacity: .6; }
@@ -133,7 +134,7 @@ table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 th, td { text-align: right; padding: .5rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
 th { color: var(--soft); font-weight: 500; vertical-align: bottom; white-space: normal; min-width: 5.5rem; }
 th:first-child, td:first-child { text-align: left; }
-tr[aria-current] { background: var(--sunk); font-weight: 600; }
+tr[aria-current], tr[aria-current] td:first-child { background: var(--sunk); font-weight: 600; }
 .swipe { display: none; }
 #repeat-note { margin-top: var(--s2); }
 
