@@ -11,7 +11,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
-from joblib import Parallel, delayed
+from joblib import Parallel, delayed, parallel_config
 
 from uplift.experiment import plain
 
@@ -21,8 +21,8 @@ WORKERS = 3
 
 
 def run_all(function, jobs: list[tuple]) -> list:
-    with_one_thread_each = Parallel(n_jobs=WORKERS, backend="loky")
-    return with_one_thread_each(delayed(function)(*job) for job in jobs)
+    with parallel_config("loky", inner_max_num_threads=1):
+        return Parallel(n_jobs=WORKERS)(delayed(function)(*job) for job in jobs)
 
 
 def shell(*command: str) -> str:
