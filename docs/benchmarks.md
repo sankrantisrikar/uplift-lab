@@ -1,6 +1,6 @@
 # Benchmarks
 
-`make bench` reruns everything here in about 15 minutes. Tables are generated from `results/*.json` by `python -m bench.report`, and CI fails if they differ.
+`make bench` reruns everything here in about 25 minutes. Tables are generated from `results/*.json` by `python -m bench.report`, and CI fails if they differ.
 
 Gains are **extra outcomes per 1,000 people**, compared with treating the same number at random. The budget is 30% unless stated, fixed before any result was seen. `±` is a 95% interval.
 
@@ -85,7 +85,7 @@ Apple M4, 10 cores, 16 GB, Python 3.13.5, NumPy 2.5.5, scikit-learn 1.10.0, thre
 | Hidden confounder | 0 | 123 | 157 | 145 | 159 | 160 |
 <!-- end -->
 
-- PEHE is as large as the real spread of effects or larger, in nearly every cell. The rankings still find good groups, because errors partly cancel within a group. Do not read these scores as one person's effect.
+- PEHE is as large as the real spread of effects or larger, in most cells. The rankings still find good groups, because errors partly cancel within a group. Do not read these scores as one person's effect.
 - The DR-learner is not the winner. The simpler S- and X-learners have higher true gains in most scenarios here. All learners share one fixed tree setting, so this ranks them on these scenarios and settings, not in general.
 
 **Share of 95% intervals that contain the true gain** (100 samples, so ±4 points is normal)
@@ -115,7 +115,7 @@ One DR-learner policy per scenario, judged on many fresh samples. The true gain 
 | Clear differences | IPW | 1,000 | 2,000 | 95.3% ± 0.9 | 94.9% | 94.8% | 79% | +0.4 | 23.2 |
 | Clear differences | IPW | 4,000 | 2,000 | 95.2% ± 0.9 | 95.7% | 95.3% | 97% | +0.3 | 11.6 |
 | Same effect for all | IPW | 4,000 | 2,000 | 96.0% ± 0.9 | 95.4% | 95.3% | 96% | +0.3 | 11.5 |
-| Few treated | IPW | 1,000 | 2,000 | 93.3% ± 1.1 | 100.0% | 77.7% | 0% | −0.8 | 53.4 |
+| Few treated | IPW | 1,000 | 2,000 | 93.3% ± 1.1 | all withheld | 77.7% | 0% | −0.8 | 53.4 |
 | Few treated | IPW | 4,000 | 2,000 | 95.2% ± 0.9 | 97.0% | 71.0% | 60% | −0.3 | 27.0 |
 | Measured confounder | IPW | 4,000 | 500 | 95.6% ± 1.8 | 96.0% | 95.6% | 95% | −0.1 | 12.5 |
 | Measured confounder | Augmented IPW | 4,000 | 500 | 95.0% ± 1.9 | 95.4% | 95.2% | 95% | −0.2 | 12.5 |
@@ -125,7 +125,7 @@ One DR-learner policy per scenario, judged on many fresh samples. The true gain 
 <!-- end -->
 
 - With 5% treated, the first version of the band covered the whole curve far less than 95% of the time. The cause was small budgets where almost no picked person had been treated. The band is now withheld unless 10 people responded in every cell, which costs budgets: see the "Budgets reported" column.
-- With 1,000 people and 5% treated, almost no budget is reported. About 50 treated people are too few to judge a ranking.
+- With 1,000 people and 5% treated, every band is withheld. About 50 treated people are too few to judge a ranking.
 - `Poor overlap` kept its coverage here. The refusal is a cautious rule, not a detected error: in this scenario it withholds intervals that would have been right.
 - `Hidden confounder` fails completely, and nothing in the data shows it.
 
@@ -150,6 +150,10 @@ Share of 100 samples where the DR-learner is called better than random. Half the
 | Weak differences | 3% | 4% | 3% | 3% | 2% | 5% | 5% | 105,428 |
 | Same effect for all | 1% | 1% | 0% | 1% | 3% | 1% | 2% | none is enough |
 <!-- end -->
+
+- `Clear differences`: 8,000 people were enough in 71 of 100 samples, and 16,000 every time.
+- `Response trap` needs about four times as many. `Weak differences` was never found, even with 64,000 people. A perfect ranking would need over 100,000 evaluated people.
+- The learned ranking is worse than a perfect one, so the last column is a lower limit for planning.
 
 ## 4. Hillstrom e-mail test (public, randomised)
 
@@ -183,7 +187,12 @@ Share of 100 samples where the DR-learner is called better than random. Half the
 | Men's e-mail, spend | 628.2 | 1386.9 | −19.2 ± 180.4 | 0/29/1 | 0.0 ± 204.6 | −64.2 ± 231.8 | 0/28/2 |
 <!-- end -->
 
-**Placebo.** The same analysis with treatment labels shuffled, so any gain is luck. About 2 or 3 in 100 should land on each side.
+- At 30%, the DR-learner beats random in all 30 splits for the main comparison.
+- No learner is clearly better than the response model. The DR-learner's median interval includes zero, and only 9 of 30 splits favour it.
+- Nothing else is distinguishable from random: buying is too rare, spending too noisy, and the men's e-mail worked about equally well for everyone the model could describe.
+- Treating everyone gives the most visits in both tests. Targeting only matters if the budget is limited or an e-mail has a cost.
+
+**Placebo.** The same analysis with treatment labels shuffled, so any gain is luck. About 2 or 3 in 100 should land on each side, and the counts below are close to that.
 
 <!-- table:placebo -->
 | 100 shuffles | S | T | X | R | DR | Response model |

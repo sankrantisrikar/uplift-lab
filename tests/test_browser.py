@@ -11,7 +11,7 @@ playwright = pytest.importorskip("playwright.sync_api")
 REPLAY = Path(__file__).resolve().parent.parent / "docs" / "demo"
 READY = "body[data-state=ready]"
 SLOW = 60_000
-STEP_VERDICTS = ["Better", "Cannot tell", "Worse", "Cannot tell", "Not reliable", "Better", None]
+STEP_VERDICTS = ["Better", "Cannot tell", "Worse", "Cannot tell", "Not reliable", "Better", "Better"]
 
 
 @pytest.fixture(scope="module")
@@ -90,8 +90,7 @@ def walk_the_guide(page, live):
     for number, expected in enumerate(STEP_VERDICTS, start=1):
         page.get_by_text(f"Step {number} of {len(STEP_VERDICTS)}").wait_for()
         page.wait_for_selector(READY)
-        if expected:
-            assert expected in page.locator("#verdict").inner_text(), f"step {number}"
+        assert expected in page.locator("#verdict").inner_text(), f"step {number}"
         assert no_sideways_scroll(page)
         assert live or ("Recorded replay" in page.locator("#guide-count").inner_text()
                         and page.locator("#replay-notice").bounding_box()["y"] == pytest.approx(0, abs=1))

@@ -2,11 +2,12 @@
 # make test     every test (browser tests are skipped if no browser is installed)
 # make lint     check the code and that the docs match the saved results
 # make data     download the public e-mail test (needed only for make bench)
-# make bench    rerun every benchmark, about 15 minutes, and refresh the tables in the docs
+# make bench    rerun every benchmark, about 25 minutes, and refresh the tables in the docs
+# make mutants  plant bugs one at a time and check that the tests notice
 # make record   re-record the screenshot, video and static replay
 PY := .venv/bin/python
 
-.PHONY: demo test lint data bench record
+.PHONY: demo test lint data bench mutants record
 demo: .venv/ready
 	$(PY) -m uplift.server
 
@@ -26,6 +27,9 @@ bench: data
 	$(PY) -m bench.power
 	$(PY) -m bench.hillstrom
 	$(PY) -m bench.report
+
+mutants: .venv/dev
+	$(PY) -m scripts.mutation_check
 
 record: .venv/dev
 	$(PY) -m scripts.record_demo

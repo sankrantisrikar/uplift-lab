@@ -256,7 +256,7 @@ const STEPS = [
   { set: { scenario: "hidden", model: "DR", budget: 25 }, look: "answer", title: "A failure it cannot catch",
     text: "An unrecorded trait drove both treatment and orders on mobile. The lab says better than random. The truth is zero. No check on this data can reveal that; only randomising can." },
   { set: { scenario: HILLSTROM, model: "DR", budget: 15 }, look: "compare", title: "A real randomised test",
-    text: "" },
+    text: "In this 2008 e-mail test the DR-learner beats random picking. But look at its row against the response model: that interval includes zero. This data cannot say that uplift modelling was worth the extra work." },
 ];
 let step = 0;
 

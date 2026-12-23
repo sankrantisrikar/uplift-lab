@@ -87,7 +87,8 @@ def coverage_table() -> str:
                   "Without the 10-responder rule", "Budgets reported", "Bias at 30%", "Half-width at 30%"], [
         [SCENARIOS[c["scenario"]].title, METHODS[c["method"]], f"{c['people']:,}", f"{c['simulations']:,}",
          f"{percent(c['covered_at_30'], 1)} ± {c['covered_at_30_error'] * 100:.1f}",
-         percent(c["whole_curve_with_band"], 1), percent(c["whole_curve_with_band_without_responder_rule"], 1),
+         percent(c["whole_curve_with_band"], 1) if c["budgets_with_enough"] > 0.01 else "all withheld",
+         percent(c["whole_curve_with_band_without_responder_rule"], 1),
          percent(c["budgets_with_enough"]),
          per_1000(c["bias"]), f"{c['half_width'] * 1000:.1f}"] for c in read("coverage")["cases"]])
 
